@@ -3,7 +3,21 @@ import * as applicationService
   from "../service/applicationService.js"
 import * as validation from "../validators/applicationValidator.js";
 
-export const getAllUserData = async (req,res)=>{   
+export const profile = (req,res)=>{ 
+   try{  
+     console.log(req.user);
+      return res.status(200).json({
+        userId : req.user.userId,
+        message : "profile data"
+      });
+   }catch(err){
+     return res.status(401).json({
+       message : "user is not exist"
+     });
+   }
+} 
+
+export const getAllUserData = async (req,res,next)=>{   
   let status = req.query.status; 
    let search = req.query.search;    
    //console.log(search);
@@ -13,10 +27,15 @@ let data = await applicationService.getSearchUser(search);
     
 return res.status(200).json(data.rows);
 } 
-  }catch(err){
+  }catch(err){ 
+   err = new Error("search Db erorr");
+   err.statusCode = 500;
+  return next(err);
+    /*
    return res.status(500).json({
     message:"search Db error"
-   });
+   }); 
+    */
   }
 try{
     if(status){
@@ -25,24 +44,28 @@ let data = await applicationService.getStausUsers(status);
   return res.status(200).json(data.rows);
       }  
 }catch(err){ 
+    err = new Error("status db error!");
+  err.statusCode = 500;
+  return next(err);
+  /*
   return res.status(500).json({
     message : "status Db error"
   });
+  */
 }   
 
 try{
  let applicationData = await applicationService.getAllUsers();                             
    return res.status(200).json(applicationData.rows); 
-}catch(error){
-  return res.status(500).json({ 
-    error : error.message,
-    message : "Db error"
-  })
+}catch(err){
+   err = new Error("Db error for retrive data!");
+  err.statusCode = 500;
+  return next(err);
 }
 };
 
 
-export const createUser = async (req,res)=>{ 
+export const createUser = async (req,res,next)=>{ 
     let body = req.body; 
 let company_id = body.company_id; 
 let IsCompanyExist = null;
@@ -50,43 +73,43 @@ let IsCompanyExist = null;
   console.log(result); 
 
 if(!result.success){
-   return res.json({
-      message : "input Data is invalid !!"
-   });
+   let err = new Error("Data is not invalid");
+  err.statusCode = 404;
+  return next(err);
  }
 
 try{ 
    IsCompanyExist = await applicationService.IscompanyExist(company_id); 
   }catch(err){
-     return res.json({
-     message :"something went wrong on our end while checking",
-       errror : err.message
-   });
+      err = new Error("db error on IscompanyExist!");
+  err.statusCode = 500;
+  return next(err);
 }  
 
-if(IsCompanyExist.rowCount == 0){
+if(IsCompanyExist.rowCount == 0){   
+  let err = new Error("company id is not exist!");
+  err.statusCode = 500;
+  return next(err);
+  /*
   return res.json({
       message : "company id is not exist!"
-  });
+  }); 
+  */
 }
-
-  
-
   try{
 let data = await applicationService.createUser(body,company_id);
       
-res.status(201).json({
+return res.status(201).json({
   message : `application id ${data.rows[0].app_id} sucessfully created !`
 });
 }catch(err){ 
-  res.status(500).json({ 
-    error : err.message,
-    message : "Db error in post"
-  });
+   err = new Error("Db error in post method!");
+  err.statusCode = 500;
+  return next(err);
   }
 } // end of function 
 
-export const updateUser = async (req,res)=>{
+export const updateUser = async (req,res,next)=>{
   let body = req.body;
   let company_id = body.company_id;  
   let id = Number(req.params.id);
@@ -98,40 +121,57 @@ export const updateUser = async (req,res)=>{
 try{
  let isUserExist = await applicationService.IsUserExist(id);
   
-  if(isUserExist.rowCount == 0){
+  if(isUserExist.rowCount == 0){ 
+    
+    let err = new Error("application is not exist(updateUser)");  
+     err.statusCode = 404;
+     return next(err);
+    
+    /*
     return res.json({
       message : "application id is not exist (updateUser)"
-  });
-  } 
+  }); 
+  */
+  
+  }  
 }catch(err){
-  return res.json({
-     message : "error at check user exist!",
-    error : err.message
-  });  
+   err = new Error("check error at user existence !");
+  err.statusCode = 500;
+  return next(err);
 }
   
 try{
   let  IsCompanyExist = await applicationService.IscompanyExist(company_id);  
 
   if(IsCompanyExist.rowCount == 0){
-     return res.json({
+     let err = new Error("company id is not exist (updateUser)");
+  err.statusCode = 500;
+  return next(err);
+    /*
+    return res.json({
       message : "company id is not exist (updateUser)"
   });
+  */
   }
 }catch(err){
-return res.json({
-  message : "error at check company_id!",
-  error : err.message
-});
+ err = new Error("Error while checking companyExist!");
+  err.statusCode = 500;
+  return next(err);
 }
   if(result.success){
   try{  
  data = await applicationService.updateUsersData(body,company_id,id);
 
-if(data.rowCount == 0){
+if(data.rowCount == 0){ 
+     let err = new Error(`${id} is not found`);
+      err.statusCode = 404;
+     return next(err);
+
+  /*
         return res.status(404).json({
             message: `${id} is not found`
-        });
+        }); 
+  */      
       }
      if(data.rowCount == 1){
        return res.status(201).json({
@@ -140,39 +180,47 @@ if(data.rowCount == 0){
        });
      }   
   }catch(err){
-   return res.status(500).json({ 
-    error : err.message,
-    errorCode : err.code,
-    message : "Db error in put !"
-   });
+  err = new Error("error at put!");
+  err.statusCode = 500;
+  return next(err);
      }  // if block
-    }else{
+    }else{ 
+    let err = new Error("input is invalid!");
+    err.statusCode = 404;
+    return next(err);
+    /*
      return res.status(404).json({
             message:"input field is not valid"
         });
+        */
     }
   }// end of block update user
 
-export const deleteUser = async (req,res)=>{
+export const deleteUser = async (req,res,next)=>{
   let id = Number(req.params.id);
   let data = null;
   try{
   data = await applicationService.DeleteUser(id);
 
-    if(data.rowCount == 1){
+    if(data.rowCount == 1){  
+      let err = new Error(`${id} deleted sucessfully!!`);
+      err.statusCode = 200;
+      return next(err);  
+      /*
      return res.status(200).json({
        message : `${id} deleted sucessfully!!`
      })
+      */
      }
-  }catch(error){
-    return res.status(500).json({
-      message : " Db error in delete",
-      erorr : error.message 
-    })
+  }catch(err){
+   err = new Error("status db error at delete!");
+  err.statusCode = 500;
+  return next(err);
   }
-  if(data.rowCount == 0){
-  res.status(404).json({
+  if(data.rowCount == 0){ 
+  return res.status(404).json({
     "message" : `${id} not found`
   }); 
+  
  }
 };

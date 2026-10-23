@@ -9,8 +9,6 @@ export const IsUserExist = async (id)=>{
 }
 
 
-
-
 export const  IscompanyExist = async (id)=>{
   const data = 
     await pool.query("select * from companies where companies.company_id = $1",[id]);
