@@ -2,11 +2,41 @@
   from "../service/authService.js"
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken"; 
+import {passwordSchema} from "../validators/applicationValidator.js"
+import crypto from "crypto"; 
 
+
+
+export const logout = async (req,res)=>{ 
+   
+  console.log("3 USER:", req.user);
+
+
+   let token = req.token; 
+   const  expiresAt = new Date(req.user.exp * 1000);
+  
+   const result = crypto
+  .createHash("sha256")
+  .update(token)
+  .digest("hex");
+  
+   try{
+     await authService.AddToblackList(result,expiresAt); 
+   }catch(err){
+     return res.status(500).json({
+  message: err.message
+   });     
+   }
+  
+  return res.status(200).json({
+  message: "Logout successful"
+})
+};
 
 
   export const login = async (req,res)=>{
-   let data = req.body;  
+   let data = req.body;   
+    console.log(data);
     console.log("LOGIN CONTROLLER HIT");
    try{
    let findValidEmail = await authService.login(data);  
@@ -26,7 +56,8 @@ import jwt from "jsonwebtoken";
 
        
           let payLoad = {
-            userId : User_id,
+            userId : User_id, 
+            token_version : findValidEmail.rows[0].token_version,
             role : findValidEmail.rows[0].role
           }; 
       
@@ -54,9 +85,18 @@ const token = jwt.sign(
  };
 
 
-  export const register = async (req,res)=>{ 
+  export const register = async (req,res,next)=>{ 
     console.log("REGISTER CONTROLLER HIT");
-  let  Data = req.body;    
+  let  Data = req.body;     
+    let result = passwordSchema.safeParse(Data);
+
+    if(!result.success){
+     let err = new Error(result.error.issues[0].message);
+      err.status = 400; 
+       return next(err);
+    }
+     
+    
     let hashedPassword = null; 
 
     try{

@@ -17,6 +17,29 @@ export const profile = (req,res)=>{
    }
 } 
 
+export const  getAllData = async (req,res) => { 
+   try{
+  let Data = await applicationService.getAllUsersData();
+
+  if(Data.rows.length == 0){
+    res.status(200).json({
+      message : "No Data recorded !"
+    });
+  }  
+  res.status(200).json(Data.rows);     
+   }catch(err){
+     res.status(500).json({
+      message : "Failed to retrive all user data!",
+      err : err.message
+    });
+   }
+}
+
+
+
+ 
+
+
 export const getAllUserData = async (req,res,next)=>{   
   let status = req.query.status; 
    let search = req.query.search;    
@@ -52,11 +75,21 @@ let data = await applicationService.getStausUsers(status);
     message : "status Db error"
   });
   */
-}   
+}    
+
+
 
 try{
- let applicationData = await applicationService.getAllUsers();                             
-   return res.status(200).json(applicationData.rows); 
+ let applicationData = await applicationService.getAllUsers(req);          //console.log(`Hello ${applicationData.rows[0]}`);
+
+  if (applicationData.rows.length === 0) {
+   res.status(200).json({ 
+     message : "No applications Data found"
+   });
+}
+    
+   return res.status(200).json(applicationData.rows);  
+  
 }catch(err){
    err = new Error("Db error for retrive data!");
   err.statusCode = 500;
@@ -66,7 +99,7 @@ try{
 
 
 export const createUser = async (req,res,next)=>{ 
-    let body = req.body; 
+    let body = req.body;
 let company_id = body.company_id; 
 let IsCompanyExist = null;
  const result = validation.applicationSchema.safeParse(body,company_id);
@@ -97,7 +130,7 @@ if(IsCompanyExist.rowCount == 0){
   */
 }
   try{
-let data = await applicationService.createUser(body,company_id);
+let data = await applicationService.createUser(body,company_id,req);
       
 return res.status(201).json({
   message : `application id ${data.rows[0].app_id} sucessfully created !`
@@ -160,7 +193,7 @@ try{
 }
   if(result.success){
   try{  
- data = await applicationService.updateUsersData(body,company_id,id);
+ data = await applicationService.updateUsersData(body,company_id,id,req);
 
 if(data.rowCount == 0){ 
      let err = new Error(`${id} is not found`);
@@ -197,11 +230,14 @@ if(data.rowCount == 0){
   }// end of block update user
 
 export const deleteUser = async (req,res,next)=>{
-  let id = Number(req.params.id);
-  let data = null;
-  try{
-  data = await applicationService.DeleteUser(id);
+  let id = Number(req.params.id); 
+ // console.log(id);
+  let data = null; 
 
+  try{
+  data = await applicationService.DeleteUser(id,req); 
+    console.log("hello bri");
+   //console.log(data.row[0]);
     if(data.rowCount == 1){  
       let err = new Error(`${id} deleted sucessfully!!`);
       err.statusCode = 200;

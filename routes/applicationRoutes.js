@@ -7,6 +7,9 @@ import * as applicationController from "../controllers/applicationController.js"
 // get all user data
 router.get("/",applicationController.getAllUserData);
 
+router.get("/applications",applicationController.getAllData);
+
+
 router.get("/profile",applicationController.profile);
 
 router.post("/",applicationController.createUser);
