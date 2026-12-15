@@ -1,49 +1,46 @@
+import "dotenv/config";
+import path from "path";
+import { fileURLToPath } from "url";
 import express from "express";
-import pool from "./db.js"; 
-import jwt from "jsonwebtoken";
-import applicationRoute from "./routes/applicationRoutes.js" 
-import authRoute from "./routes/authRoutes.js";
-import * as errHandler from "./middleware/errorHandler.js"; 
+import applicationRoute from "./routes/applicationRoutes.js";
+import { registerRouter, authRouter } from "./routes/authRoutes.js";
+import { adminRouter } from "./routes/applicationRoutes.js";
+import * as errHandler from "./middleware/errorHandler.js";
 import authHandler from "./middleware/authHandler.js";
-import roleHandler from "./middleware/roleHandler.js"; 
-import authLimiter from "./middleware/rateLimitter.js"; 
+import roleHandler from "./middleware/roleHandler.js";
 import helmet from "helmet";
 
-
 const app = express();
-const PORT = 3000; 
-app.use(express.json());
-//app.use(logger);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// helmet FIRST, so every response (even static files) gets security headers
 app.use(helmet());
 
-app.use("/api/reg",authRoute);
-app.use("/api/auth",authLimiter,authRoute);
-app.use("/api/auth",authHandler,authRoute);
+// Read JSON body and serve frontend files
+app.use(express.json());
+app.use(express.static(path.join(__dirname, "public")));
 
-// role for get all user data
-app.use("/api/admin",authHandler,roleHandler,applicationRoute);
+// Public authentication routes
+app.use("/api/reg", registerRouter);
+app.use("/api/auth", authRouter);
 
-app.use("/api/applications",authHandler,applicationRoute);
-///
+// Logged-in user's application routes
+app.use("/api/applications", authHandler, applicationRoute);
 
-app.use("/api",authHandler,applicationRoute);
-//get user data on id 
-app.use("/api/applications/:id",authHandler,applicationRoute);
+// handle 3 req count,application,user name 
+app.use("/api/dashboard",authHandler, applicationRoute);
 
-app.use("/api/applications",authHandler,
-         applicationRoute);
+//get all companies 
+app.use("/api/companies",authHandler,
+     applicationRoute);
 
 
-app.use("/api/applications",authHandler,
-        applicationRoute);
 
-app.use("/api/applications",authHandler,  applicationRoute); 
+// Admin-only route for viewing all applications
+app.use("/api/admin", authHandler, roleHandler, adminRouter);
 
-app.use("/api/applications/:id",authHandler,applicationRoute);
-
+// Handle invalid routes and application errors
 app.use(errHandler.routeErr);
 app.use(errHandler.errorHandler);
-
 
 export default app;

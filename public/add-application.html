@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Application | JobTrail</title>
+
+    <style>
+        :root {
+            --bg: #f4f1eb;
+            --card: #fbfaf7;
+            --text: #25231f;
+            --muted: #858078;
+            --gold: #a58a60;
+            --border: #e5e0d7;
+            --input: #f8f6f1;
+            --sidebar: #25231f;
+            --sidebar-text: #c7c2b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+/* extra added */ 
+        .success-message {
+    display: none;
+    background: #edf5ed;
+    color: #356b3d;
+    border: 1px solid #c9dfca;
+    padding: 14px 18px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+
+.error-message {
+    display: none;
+    background: #fceeee;
+    color: #a33b3b;
+    border: 1px solid #edcaca;
+    padding: 14px 18px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+
+
+
+
+      
+        .sidebar {
+            width: 240px;
+            background: var(--sidebar);
+            color: white;
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            margin-bottom: 45px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--sidebar-text);
+            padding: 13px 14px;
+            border-radius: 7px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #39352e;
+            color: white;
+        }
+
+        /* Main content */
+
+        .main {
+            flex: 1;
+            padding: 35px 45px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h1 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            font-weight: normal;
+        }
+
+        .topbar p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 7px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--gold);
+            font-size: 14px;
+        }
+
+        /* Form card */
+
+        .form-card {
+            max-width: 750px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 35px;
+        }
+
+        .form-card h2 {
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: normal;
+            margin-bottom: 8px;
+        }
+
+        .form-card .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: var(--input);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border-radius: 7px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+        }
+
+        .cancel-btn {
+            background: #eeeae2;
+            color: var(--text);
+        }
+
+        .submit-btn {
+            background: var(--gold);
+            color: white;
+        }
+
+        .submit-btn:hover {
+            background: #91764d;
+        }
+
+        #message {
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 18px;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .nav-links a {
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .main {
+                padding: 25px 16px;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .topbar h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Job<span>Trail</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/dashboard.html">My Applications</a>
+            <a href="/dashboard.html">My Profile</a>
+            <a href="/login.html">Log out</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main content -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Add Application</h1>
+                <p>Keep track of your job search journey.</p>
+            </div>
+
+            <a href="/dashboard.html" class="back-btn">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+        <!-- Application Form -->
+
+        <section class="form-card">
+
+            <h2>Application Details</h2>
+
+            <p class="subtitle">
+                Enter the details of the job you applied for.
+            </p>  
+          
+        
+      <div id="success-message" class="success-message">
+    Application created successfully!
+</div>
+          
+
+          
+            <form id="application-form">
+
+                <div class="form-group">
+                    <label for="company-id">Company</label>
+
+                    <select id="company-id" required>
+                        <option value="">Select a company</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Job Role</label>
+
+                    <input
+                        type="text"
+                        id="role"
+                        placeholder="e.g. Backend Developer Intern"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Application Status</label>
+
+                    <select id="status" required>
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Selected">Selected</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="applied-date">Applied Date</label>
+
+                    <input
+                        type="date"
+                        id="applied-date"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+
+                    <textarea
+                        id="notes"
+                        placeholder="Add additional details..."
+                    ></textarea>
+                </div>
+
+                <div class="form-actions">
+
+                    <a href="/dashboard.html" class="btn cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn submit-btn">
+                        Submit Application
+                    </button>
+
+                </div>
+
+                <p id="message"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="/js/add-application.js"></script>
+
+</body>
+</html>

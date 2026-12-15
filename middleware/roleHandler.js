@@ -1,14 +1,13 @@
+const roleHandler = (req, res, next) => {
+  const role = req.user?.role;
 
-
-function roleHandler(req,res,next){
- console.log("Role received:", req.user.role);
-   let role = req.user.role ;
-  if(!role || role !== "admin"){
+  if (role !== "admin") {
     return res.status(403).json({
-      message : "Only Admin can access"
+      message: "Only admins can access this route"
     });
   }
-  next();
-}  
 
-export default roleHandler; 
+  return next();
+};
+
+export default roleHandler;

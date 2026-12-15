@@ -1,5 +1,3 @@
-
-
 export const errorHandler = (err,req,res,next)=>{
    console.log(err);
   let statusCode = err.statusCode || 500;

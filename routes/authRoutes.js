@@ -1,9 +1,16 @@
-import express from "express"; 
-const router = express.Router();
+import express from "express";
 import * as authController from "../controllers/authController.js";
+import authHandler from "../middleware/authHandler.js";
+import authLimiter from "../middleware/rateLimitter.js";
 
-router.post("/register",authController.register);
-router.post("/login", authController.login);  
-router.post("/logout",authController.logout);
+export const registerRouter = express.Router();
+export const authRouter = express.Router();
 
-export default router;
+// Registration is public, but rate-limited
+registerRouter.post("/register", authLimiter, authController.register);
+
+// Login is public, but rate-limited
+authRouter.post("/login", authLimiter, authController.login);
+
+// Logout requires a valid token
+authRouter.post("/logout", authHandler, authController.logout);
