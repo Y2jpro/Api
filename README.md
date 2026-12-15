@@ -8,35 +8,6 @@ Live Demo: https://jobtrail-api-r4ug.onrender.com/
 
 GitHub Repository: https://github.com/Y2jpro/Api
 
----
-
-Screenshots
-
-Screenshots of the application:
-
-  
-<!-- Add your actual screenshots inside the screenshots/ folder -->Registration Page
-
-"Registration Page" (screenshots/register.png)
-
-Login Page
-
-"Login Page" (screenshots/login.png)
-
-Dashboard
-
-"JobTrail Dashboard" (screenshots/dashboard.png)
-
-Add Application
-
-"Add Application" (screenshots/add-application.png)
-
-Edit Application
-
-"Edit Application" (screenshots/edit-application.png)
-
----
-
 Overview
 
 JobTrail is a full-stack job application tracking platform designed to make the job search process more organized.
