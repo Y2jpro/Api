@@ -217,4 +217,4 @@ Through building JobTrail, I gained practical experience with:
 
 ---
 
-Built as a full-stack development project.
+Built as a Backend development project.
