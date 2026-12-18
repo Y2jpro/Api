@@ -10,26 +10,20 @@ GitHub Repository: https://github.com/Y2jpro/Api
 
 Screenshots
 
-1. Registration Page
+### 1. Registration Page
+![JobTrail Registration](screenshots/register.png.jpg)
 
-"JobTrail Registration" (screenshots/register.png.jpg)
+### 2. Login Page
+![JobTrail Login](screenshots/login.png.jpg)
 
-2. Login Page
+### 3. Dashboard
+![JobTrail Dashboard](screenshots/dashboard.png.jpg)
 
-"JobTrail Login" (screenshots/login.png.jpg)
+### 4. Add Application
+![Add Job Application](screenshots/add-application.png.jpg)
 
-3. Dashboard
-
-"JobTrail Dashboard" (screenshots/dashboard.png.jpg)
-
-4. Add Application
-
-"Add Job Application" (screenshots/add-application.png.jpg)
-
-5. Edit Application
-
-"Edit Job Application" (screenshots/Edit-application.png.jpg)
-
+### 5. Edit Application
+![Edit Job Application](screenshots/Edit-application.png.jpg)
 -----
 Overview
 
