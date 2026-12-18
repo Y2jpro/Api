@@ -12,25 +12,25 @@ Screenshots
 
 1. Registration Page
 
-"JobTrail Registration" (screenshots/register.png)
+"JobTrail Registration" (screenshots/register.png.jpg)
 
 2. Login Page
 
-"JobTrail Login" (screenshots/login.png)
+"JobTrail Login" (screenshots/login.png.jpg)
 
 3. Dashboard
 
-"JobTrail Dashboard" (screenshots/dashboard.png)
+"JobTrail Dashboard" (screenshots/dashboard.png.jpg)
 
 4. Add Application
 
-"Add Job Application" (screenshots/add-application.png)
+"Add Job Application" (screenshots/add-application.png.jpg)
 
 5. Edit Application
 
-"Edit Job Application" (screenshots/edit-application.png)
----
+"Edit Job Application" (screenshots/Edit-application.png.jpg)
 
+-----
 Overview
 
 JobTrail is a full-stack job application tracking platform designed to make the job search process more organized.
