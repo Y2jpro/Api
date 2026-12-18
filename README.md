@@ -1,5 +1,3 @@
-# Api
-
 JobTrail — Job Application Tracker
 
 A full-stack web application that helps users organize, track, and manage their job applications in one place.
@@ -7,6 +5,34 @@ A full-stack web application that helps users organize, track, and manage their 
 Live Demo: https://jobtrail-api-r4ug.onrender.com/
 
 GitHub Repository: https://github.com/Y2jpro/Api
+
+---
+
+Screenshots
+
+Screenshots of the application:
+
+<!-- Add your actual screenshots inside the screenshots/ folder -->Registration Page
+
+"Registration Page" (screenshots/register.png)
+
+Login Page
+
+"Login Page" (screenshots/login.png)
+
+Dashboard
+
+"JobTrail Dashboard" (screenshots/dashboard.png)
+
+Add Application
+
+"Add Application" (screenshots/add-application.png)
+
+Edit Application
+
+"Edit Application" (screenshots/edit-application.png)
+
+---
 
 Overview
 
@@ -77,8 +103,6 @@ JobTrail follows a client-server architecture.
 6. PostgreSQL stores and retrieves application data.
 7. The backend sends JSON responses to the frontend.
 
-For more details, see "ARCHITECTURE.md" (ARCHITECTURE.md).
-
 ---
 
 Database
@@ -98,9 +122,57 @@ The database also contains additional tables used by other database modules in t
 
 API Documentation
 
-The backend exposes REST API endpoints for authentication, dashboard data, company information, and application management.
+JobTrail provides REST API endpoints for user authentication, dashboard information, company data, and job application management.
 
-For endpoint details, see "API.md" (API.md).
+Base URL
+
+Production:
+
+https://jobtrail-api-r4ug.onrender.com
+
+Local:
+
+http://localhost:3000
+
+Authentication
+
+Method| Endpoint| Description
+POST| "/api/reg/register"| Register a new user
+POST| "/api/auth/login"| Log in a user
+POST| "/api/auth/logout"| Log out a user
+
+Application Management
+
+Protected endpoints require a valid JWT token in the Authorization header.
+
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Method| Endpoint| Description
+GET| "/api/applications"| Retrieve user applications
+GET| "/api/applications/data"| Retrieve dashboard data
+GET| "/api/applications/profile"| Retrieve user profile
+POST| "/api/applications"| Create a new application
+PUT| "/api/applications/:id"| Update an application
+DELETE| "/api/applications/:id"| Delete an application
+
+Company Information
+
+Method| Endpoint| Description
+GET| "/api/companies/list"| Retrieve companies for the application form
+
+HTTP Status Codes
+
+- "200 OK" — Request completed successfully.
+- "201 Created" — Resource created successfully.
+- "400 Bad Request" — Invalid request data.
+- "401 Unauthorized" — Authentication required or invalid.
+- "403 Forbidden" — Access denied.
+- "404 Not Found" — Requested resource not found.
+- "500 Internal Server Error" — Unexpected server error.
+
+API Testing
+
+API endpoints can be tested using Postman by sending HTTP requests with the required headers and request data.
 
 ---
 
@@ -188,4 +260,4 @@ Through building JobTrail, I gained practical experience with:
 
 ---
 
-Built as a Backend development project.
+Built as a Full-Stack Development Project.
